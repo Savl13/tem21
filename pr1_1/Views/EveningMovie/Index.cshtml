@@ -1,0 +1,48 @@
+﻿@model List<pr1_1.Models.EveningMovie>
+
+<h1>🎬 Список фильмов на вечер</h1>
+
+<form method="get">
+    <select name="mood">
+        <option value="">Все</option>
+        <option>Happy</option>
+        <option>Sad</option>
+        <option>Relax</option>
+        <option>Excited</option>
+    </select>
+
+    <button type="submit">Фильтр</button>
+</form>
+
+@if (ViewBag.Mood != null)
+{
+    <p>Фильтр по настроению: <b>@ViewBag.Mood</b></p>
+}
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Название</th>
+        <th>Жанр</th>
+        <th>Настроение</th>
+        <th>Кто добавил</th>
+        <th>Действие</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Genre</td>
+            <td>@item.MoodTag</td>
+            <td>@item.AddedBy</td>
+            <td>
+                <a href="/EveningMovie/Delete/@item.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+
+</table>
+
+<br />
+
+<a href="/EveningMovie/Create">➕ Добавить фильм</a>

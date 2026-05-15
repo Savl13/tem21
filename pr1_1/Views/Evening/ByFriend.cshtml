@@ -1,0 +1,30 @@
+﻿@model List<pr1_1.Models.Movie>
+
+<h1>
+    🎬 Фильмы от @ViewBag.Friend
+</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Фильмы не найдены</p>
+}
+else
+{
+    <ul>
+
+        @foreach (var movie in Model)
+        {
+            <li>
+                <b>@movie.Title</b>
+                (@movie.Genre)
+            </li>
+        }
+
+    </ul>
+}
+
+<br />
+
+<a href="/Evening">
+    Назад
+</a>

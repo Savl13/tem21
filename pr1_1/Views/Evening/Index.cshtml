@@ -1,0 +1,83 @@
+﻿@model List<pr1_1.Models.Movie>
+
+<h1>🎬 Evening Movies</h1>
+
+<h3>Список фильмов</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Название</th>
+        <th>Жанр</th>
+        <th>Рекомендовал</th>
+    </tr>
+
+    @foreach (var movie in Model)
+    {
+        <tr>
+            <td>@movie.Title</td>
+            <td>@movie.Genre</td>
+            <td>@movie.RecommendedBy</td>
+        </tr>
+    }
+</table>
+
+<br />
+
+<hr />
+
+<h2>🔍 Найти фильмы друга</h2>
+
+<form method="get" onsubmit="goToFriend(event)">
+
+    <input type="text"
+           id="friendName"
+           placeholder="Введите имя друга" />
+
+    <button type="submit">
+        Найти
+    </button>
+
+</form>
+
+<script>
+    function goToFriend(event)
+    {
+        event.preventDefault();
+
+        let name = document.getElementById("friendName").value;
+
+        window.location.href = "/Evening/ByFriend/" + name;
+    }
+</script>
+
+<hr />
+
+<h2>🎭 Выбор жанра</h2>
+
+<form asp-action="ByGenre" method="post">
+
+    <select name="genre">
+
+        <option value="Action">Action</option>
+
+        <option value="Comedy">Comedy</option>
+
+        <option value="Drama">Drama</option>
+
+        <option value="Sci-Fi">Sci-Fi</option>
+
+    </select>
+
+    <button type="submit">
+        Показать
+    </button>
+
+</form>
+
+<hr />
+
+<h2>➕ Предложить фильм</h2>
+
+<a asp-action="AddMovie">
+    Добавить фильм
+</a>

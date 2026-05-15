@@ -1,0 +1,48 @@
+﻿@model pr1_1.Models.Movie
+
+<h1>➕ Предложить фильм</h1>
+
+<form asp-action="AddMovie" method="post">
+
+    <label>Название фильма</label>
+    <br />
+
+    <input asp-for="Title" />
+
+    <br /><br />
+
+    <label>Жанр</label>
+    <br />
+
+    <select asp-for="Genre">
+
+        <option>Action</option>
+
+        <option>Comedy</option>
+
+        <option>Drama</option>
+
+        <option>Sci-Fi</option>
+
+    </select>
+
+    <br /><br />
+
+    <label>Ваше имя</label>
+    <br />
+
+    <input asp-for="RecommendedBy" />
+
+    <br /><br />
+
+    <button type="submit">
+        Добавить фильм
+    </button>
+
+</form>
+
+<br />
+
+<a href="/Evening">
+    Назад
+</a>

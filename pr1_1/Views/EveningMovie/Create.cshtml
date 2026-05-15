@@ -1,0 +1,25 @@
+﻿@model pr1_1.Models.EveningMovie
+
+<h1>➕ Добавить фильм</h1>
+
+<form method="post">
+
+    <div>
+        <input asp-for="Title" placeholder="Название" />
+    </div>
+
+    <div>
+        <input asp-for="Genre" placeholder="Жанр" />
+    </div>
+
+    <div>
+        <input asp-for="MoodTag" placeholder="MoodTag (Happy, Sad...)" />
+    </div>
+
+    <div>
+        <input asp-for="AddedBy" placeholder="Кто добавил" />
+    </div>
+
+    <button type="submit">Сохранить</button>
+
+</form>
